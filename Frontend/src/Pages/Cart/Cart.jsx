@@ -27,7 +27,7 @@ const Cart = () => {
             return (
               <>
                 <div className="cart-items-title cart-items-item">
-                  <img src={itme.image} alt="" />
+                  <img src={import.meta.env.VITE_SERVER_URL+"/images/"+itme.image} alt="" />
                   <p>{itme.name}</p>
                   <p>₹{itme.price}</p>
                   <p>{cartItems[itme._id]}</p>
