@@ -7,7 +7,7 @@ export const StoreContext = createContext(null);
 const StoreContextProvider = (props) => {
 
     const url = import.meta.env.VITE_SERVER_URL
-
+    
     const [cartItems, setCartItems] = useState({});
     const [token, setToken] = useState("");
     const [food_list, setFoodList] = useState([])
@@ -39,7 +39,7 @@ const StoreContextProvider = (props) => {
     }
 
     const fetchFoodList = async () =>{
-        const response = await axios.get(url+"api/food/list");
+        const response = await axios.get(url + "/api/food/list");
         setFoodList(response.data.data);
     }
 
