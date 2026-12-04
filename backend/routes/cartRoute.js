@@ -6,6 +6,6 @@ const cartRouter = express.Router()
 
 cartRouter.post("/add",authMiddleware, addToCart);
 cartRouter.post("/remove",authMiddleware, removeFromCart);
-cartRouter.get("/fetch",authMiddleware, fetchFromCart)
+cartRouter.post("/fetch",authMiddleware, fetchFromCart);
 
 export default cartRouter
