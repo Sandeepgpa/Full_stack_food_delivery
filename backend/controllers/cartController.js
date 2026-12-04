@@ -34,9 +34,16 @@ const removeFromCart = async (req, res) => {
   }
 }
 
-const fetchFromCart = async (req, res) =>{
-
-
+const fetchFromCart = async (req, res) => {
+  try {
+    let userData = await userModel.findById(req.body.userId);
+    let cartData = await userData.cartData;
+    res.json({success:true, cartData})
+  } catch (error) {
+    console.log(error)
+    res.json({success: false, message:"Error"})
+  }
 }
+
 
 export {addToCart, removeFromCart, fetchFromCart}
