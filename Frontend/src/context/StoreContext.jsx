@@ -1,23 +1,24 @@
 import { createContext, useEffect, useState } from "react";
-// import { food_list } from "../assets/assets";
 import axios from 'axios';
 
 export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
-
-    const url = import.meta.env.VITE_SERVER_URL
     
     const [cartItems, setCartItems] = useState({});
     const [token, setToken] = useState("");
     const [food_list, setFoodList] = useState([])
 
-    const addToCart = (itemId) => {
+    const addToCart = async (itemId) => {
         if (!cartItems[itemId]) {
             setCartItems((prev) => ({ ...prev, [itemId]: 1 }))
         }
         else {
             setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }))
+        }
+        console.log(token)
+        if (token) {
+            await axios.post(import.meta.env.VITE_SERVER_URL+"/api/cart/add",{itemId},{headers:{token}})
         }
     }
 
@@ -39,7 +40,7 @@ const StoreContextProvider = (props) => {
     }
 
     const fetchFoodList = async () =>{
-        const response = await axios.get(url + "/api/food/list");
+        const response = await axios.get(import.meta.env.VITE_SERVER_URL + "/api/food/list");
         setFoodList(response.data.data);
     }
 
@@ -66,7 +67,6 @@ const StoreContextProvider = (props) => {
         getTotalCartAmount,
         token,
         setToken
-
     }
 
     return (
