@@ -23,7 +23,7 @@ app.use(
       "http://localhost:5174",
     ],
     methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-type", "Authorization"],
+    allowedHeaders: ["Content-type", "Authorization", "token"],
     optionsSuccessStatus: 200,
   }),
 );
