@@ -16,14 +16,16 @@ const StoreContextProvider = (props) => {
         else {
             setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }))
         }
-        console.log(token)
         if (token) {
             await axios.post(import.meta.env.VITE_SERVER_URL+"/api/cart/add",{itemId},{headers:{token}})
         }
     }
 
-    const removeFromCart = (itemId) => {
+    const removeFromCart = async (itemId) => {
         setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }))
+        if (token) {
+            await axios.post(import.meta.env.VITE_SERVER_URL+"/api/cart/remove",{itemId},{headers:{token}})
+        }
     }
 
 
