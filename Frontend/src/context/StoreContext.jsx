@@ -46,11 +46,18 @@ const StoreContextProvider = (props) => {
         setFoodList(response.data.data);
     }
 
+    const fetchDataFromCart = async (token) =>{
+        const response = await axios.post(import.meta.env.VITE_SERVER_URL + "/api/cart/fetch",{}, {headers:{token}});
+        setCartItems(response.data.cartData);
+        // console.log(response.data.cartData)
+    }
+
     useEffect(() => {
       async function loadData() {
         await fetchFoodList();
         if (localStorage.getItem("token")) {
           setToken(localStorage.getItem("token"));
+        //   fetchDataFromCart();
         }
       }
       loadData();
