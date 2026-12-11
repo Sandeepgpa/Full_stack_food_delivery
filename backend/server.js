@@ -6,6 +6,7 @@ import dns from "dns";
 import foodRouter from "./routes/foodRoute.js";
 import userRoute from "./routes/userRoute.js";
 import cartRouter from "./routes/cartRoute.js";
+import orderRoute from "./routes/orderRoute.js";
 
 dotenv.config();
 
@@ -40,6 +41,7 @@ app.use("/api/food" ,foodRouter);
 app.use("/images",express.static("uploads"));
 app.use("/api/user", userRoute);
 app.use("/api/cart", cartRouter);
+app.use("/api/order", orderRoute);
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
