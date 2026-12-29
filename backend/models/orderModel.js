@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-const orderSchema = new mongoose.SchemaType({
+const orderSchema = new mongoose.Schema({
     userId:{type:String, required:true},
     itemId:{type:Array, required:true},
     amount:{type:Number, required:true},
